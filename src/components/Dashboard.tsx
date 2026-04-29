@@ -89,7 +89,7 @@ export function Dashboard({ profile, recommendations, onLogout }: DashboardProps
                 <Activity className="w-6 h-6" />
               </div>
               <div>
-                <h1 className="text-2xl font-display font-bold">FitCoach AI</h1>
+                <h1 className="text-2xl font-display font-bold">AI-Based GYM Trainer</h1>
                 <p className="text-primary-foreground/80 text-sm">Your Personal Wellness Guide</p>
               </div>
             </div>
@@ -241,28 +241,40 @@ export function Dashboard({ profile, recommendations, onLogout }: DashboardProps
 
           {/* Yoga Tab */}
           <TabsContent value="yoga" className="space-y-4 animate-fade-in">
-            <div className="space-y-6">
-              <div className="bg-primary/5 p-6 rounded-2xl border border-primary/10">
-                <div className="flex items-center gap-2 mb-4">
-                  <Sparkles className="w-5 h-5 text-orange-500" />
-                  <h4 className="font-display font-semibold text-lg">Today's Recommended Routines</h4>
+            <div className="bg-white rounded-3xl border border-gray-100 shadow-soft overflow-hidden animate-scale-in">
+              <div className="gradient-hero p-6 text-white">
+                <div className="flex items-center gap-3 mb-2">
+                  <Sparkles className="w-6 h-6" />
+                  <h3 className="text-xl font-display font-semibold text-white">Daily Practice Hub</h3>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {dailyVideos.exercise.map((id) => (
-                    <VideoPlayer key={id} videoId={id} title="Workout Session" />
-                  ))}
-                </div>
+                <p className="text-white/80 text-sm">Your curated routines for {new Date().toLocaleDateString('en-US', { weekday: 'long' })}</p>
               </div>
 
-              <div className="bg-rose-50 p-6 rounded-2xl border border-rose-100">
-                <div className="flex items-center gap-2 mb-4">
-                  <Sparkles className="w-5 h-5 text-rose-500" />
-                  <h4 className="font-display font-semibold text-lg">Today's Guided Yoga</h4>
+              <div className="p-6 space-y-8">
+                {/* Yoga Section */}
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <div className="w-1 h-6 bg-rose-500 rounded-full" />
+                    <h4 className="font-semibold text-gray-900">Guided Yoga Practice</h4>
+                  </div>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {dailyVideos.yoga.map((id) => (
+                      <VideoPlayer key={id} videoId={id} title="Yoga Practice" />
+                    ))}
+                  </div>
                 </div>
-                <div className="grid gap-4 md:grid-cols-2">
-                  {dailyVideos.yoga.map((id) => (
-                    <VideoPlayer key={id} videoId={id} title="Yoga Practice" />
-                  ))}
+
+                {/* Exercise Section */}
+                <div>
+                  <div className="flex items-center gap-2 mb-4">
+                    <div className="w-1 h-6 bg-orange-500 rounded-full" />
+                    <h4 className="font-semibold text-gray-900">Essential Fitness Routines</h4>
+                  </div>
+                  <div className="grid gap-4 md:grid-cols-2">
+                    {dailyVideos.exercise.map((id) => (
+                      <VideoPlayer key={id} videoId={id} title="Workout Session" />
+                    ))}
+                  </div>
                 </div>
               </div>
             </div>

@@ -87,12 +87,12 @@ export function DashboardNew({
     : 0;
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#e8eaf6] via-[#f0f2ff] to-white">
+    <div className="min-h-screen bg-pattern pb-8">
       {/* Header */}
-      <header className="bg-white border-b border-gray-100">
-        <div className="container max-w-6xl mx-auto px-4 py-5">
+      <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm">
+        <div className="container max-w-6xl mx-auto px-4 py-4">
           <div className="flex items-center justify-between mb-5">
-            <span className="font-display font-bold text-xl text-foreground">FitCoach AI</span>
+            <span className="font-display font-bold text-xl text-foreground">AI-Based GYM Trainer</span>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={onUpdateData} className="text-xs rounded-full">
                 <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Update
@@ -104,18 +104,19 @@ export function DashboardNew({
           </div>
 
           {/* Greeting */}
-          <div className="flex items-center gap-4 p-4 rounded-2xl bg-gray-50 border border-gray-100">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-orange-400 to-amber-400 flex items-center justify-center text-2xl">
-              {healthData.gender === 'male' ? '👨' : healthData.gender === 'female' ? '👩' : '🧑'}
-            </div>
-            <div className="flex-1 min-w-0">
-              <div className="flex items-center gap-2 mb-0.5">
-                <GreetingIcon className="w-4 h-4 text-amber-500" />
-                <h2 className="text-lg font-display font-semibold text-foreground truncate">
-                  {greeting.text}, {profile.name}!
-                </h2>
+          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6 rounded-[2rem] glass-card border-white/60 animate-fade-in-up shadow-md">
+            <div className="flex items-center gap-4">
+              <div className="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-orange-400 to-amber-400 flex items-center justify-center text-3xl shadow-glow-warm animate-float-delayed">
+                {healthData.gender === 'male' ? '👨' : healthData.gender === 'female' ? '👩' : '🧑'}
               </div>
-              <p className="text-sm text-muted-foreground">
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2 mb-1">
+                  <GreetingIcon className="w-5 h-5 text-orange-500 animate-pulse-slow" />
+                  <h2 className="text-xl md:text-2xl font-display font-bold text-foreground truncate">
+                    {greeting.text}, {profile.name}!
+                  </h2>
+                </div>
+                <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 flex-wrap">
                 {ageGroupLabel} • BMI: <span className={
                   bmiCategory === 'normal' ? 'text-emerald-600' :
                     bmiCategory === 'underweight' ? 'text-amber-600' : 'text-red-500'
@@ -127,6 +128,7 @@ export function DashboardNew({
                 )}
               </p>
             </div>
+          </div>
           </div>
           <p className="text-xs text-muted-foreground italic mt-3 px-1">"{getDailyQuote()}"</p>
         </div>
@@ -157,9 +159,12 @@ export function DashboardNew({
       )}
 
       {/* Stats */}
-      <div className="container max-w-6xl mx-auto px-4 py-5">
-        <div className="grid grid-cols-4 gap-3 bg-gradient-to-r from-blue-50/80 via-indigo-50/60 to-purple-50/50 rounded-2xl border border-indigo-100/80 p-4 shadow-sm">
-          <div className="col-span-2 md:col-span-1 bg-white rounded-2xl border border-gray-100 p-4 shadow-sm">
+      <div className="container max-w-6xl mx-auto px-4 py-6 animate-fade-in-up" style={{ animationDelay: '150ms', animationFillMode: 'both' }}>
+        <div className="grid grid-cols-4 gap-4 p-5 rounded-[2.5rem] gradient-glass border border-white/60 shadow-lg backdrop-blur-2xl relative overflow-hidden">
+          <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl animate-blob" />
+          <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-secondary/10 rounded-full blur-3xl animate-blob animation-delay-4000" />
+          
+          <div className="col-span-2 md:col-span-1 glass-card hover-lift p-6 z-10 flex flex-col justify-center border-white/50">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-gray-900 flex items-center justify-center">
                 <Flame className="w-5 h-5 text-white" />
@@ -175,83 +180,91 @@ export function DashboardNew({
             { label: 'Best Streak', value: streak?.best_streak || 0 },
             { label: 'Badges', value: badges.length },
           ].map((stat, i) => (
-            <div key={i} className="bg-white rounded-2xl border border-gray-100 p-4 text-center shadow-sm">
-              <p className="text-2xl font-display font-bold text-foreground">{stat.value}</p>
-              <p className="text-xs text-muted-foreground">{stat.label}</p>
+            <div key={i} className="glass-card hover-lift p-6 text-center flex flex-col justify-center items-center z-10 border-white/50">
+              <p className="text-4xl font-display font-extrabold text-foreground mb-1 drop-shadow-sm">{stat.value}</p>
+              <p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{stat.label}</p>
             </div>
           ))}
         </div>
       </div>
 
       {/* Main Content */}
-      <div className="container max-w-6xl mx-auto px-4 pb-8">
+      <div className="container max-w-6xl mx-auto px-4 pb-8 animate-fade-in-up" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
         {isGenerating ? (
-          <div className="bg-white rounded-2xl border border-gray-100 p-12 text-center shadow-sm">
-            <Loader2 className="w-8 h-8 animate-spin mx-auto mb-4 text-foreground" />
-            <h3 className="text-lg font-display font-semibold mb-2">Generating Your Plan...</h3>
-            <p className="text-sm text-muted-foreground">Analyzing your health profile</p>
+          <div className="glass-card p-16 text-center shadow-medium max-w-lg mx-auto mt-10">
+            <div className="relative w-20 h-20 mx-auto mb-6">
+              <div className="absolute inset-0 border-4 border-primary/20 rounded-full" />
+              <div className="absolute inset-0 border-4 border-primary rounded-full border-t-transparent animate-spin" />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <Sparkles className="w-8 h-8 text-primary animate-pulse" />
+              </div>
+            </div>
+            <h3 className="text-2xl font-display font-bold mb-3">Crafting Your Plan...</h3>
+            <p className="text-base text-muted-foreground">Our AI engine is currently analyzing your health profile to generate the perfect fitness routine.</p>
           </div>
         ) : (
-          <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-5">
-            <TabsList className="grid w-full grid-cols-5 h-11 bg-gray-100 p-1 rounded-xl">
-              <TabsTrigger value="exercises" className="rounded-lg text-xs data-[state=active]:bg-white data-[state=active]:shadow-sm">
-                <Dumbbell className="w-3.5 h-3.5 sm:mr-1.5 text-orange-500" /><span className="hidden sm:inline">Exercise</span>
-              </TabsTrigger>
-              <TabsTrigger value="tracker" className="rounded-lg text-xs data-[state=active]:bg-white data-[state=active]:shadow-sm">
-                <Camera className="w-3.5 h-3.5 sm:mr-1.5 text-blue-500" /><span className="hidden sm:inline">Tracker</span>
-              </TabsTrigger>
-              <TabsTrigger value="yoga" className="rounded-lg text-xs data-[state=active]:bg-white data-[state=active]:shadow-sm">
-                <Heart className="w-3.5 h-3.5 sm:mr-1.5 text-rose-500" /><span className="hidden sm:inline">Yoga</span>
-              </TabsTrigger>
-              <TabsTrigger value="diet" className="rounded-lg text-xs data-[state=active]:bg-white data-[state=active]:shadow-sm">
-                <Salad className="w-3.5 h-3.5 sm:mr-1.5 text-emerald-500" /><span className="hidden sm:inline">Diet</span>
-              </TabsTrigger>
-              <TabsTrigger value="sleep" className="rounded-lg text-xs data-[state=active]:bg-white data-[state=active]:shadow-sm">
-                <Moon className="w-3.5 h-3.5 sm:mr-1.5 text-indigo-500" /><span className="hidden sm:inline">Sleep</span>
-              </TabsTrigger>
-            </TabsList>
+          <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
+            <div className="sticky top-24 z-40 px-1 py-1 glass-card max-w-fit mx-auto rounded-full mt-4 mb-8">
+              <TabsList className="grid grid-cols-5 h-12 bg-transparent gap-1">
+                <TabsTrigger value="exercises" className="rounded-full text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm transition-all px-4">
+                  <Dumbbell className="w-4 h-4 sm:mr-2 text-orange-500" /><span className="hidden sm:inline">Exercise</span>
+                </TabsTrigger>
+                <TabsTrigger value="tracker" className="rounded-full text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm transition-all px-4">
+                  <Camera className="w-4 h-4 sm:mr-2 text-blue-500" /><span className="hidden sm:inline">Tracker</span>
+                </TabsTrigger>
+                <TabsTrigger value="yoga" className="rounded-full text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm transition-all px-4">
+                  <Heart className="w-4 h-4 sm:mr-2 text-rose-500" /><span className="hidden sm:inline">Yoga</span>
+                </TabsTrigger>
+                <TabsTrigger value="diet" className="rounded-full text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm transition-all px-4">
+                  <Salad className="w-4 h-4 sm:mr-2 text-emerald-500" /><span className="hidden sm:inline">Diet</span>
+                </TabsTrigger>
+                <TabsTrigger value="sleep" className="rounded-full text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm transition-all px-4">
+                  <Moon className="w-4 h-4 sm:mr-2 text-indigo-500" /><span className="hidden sm:inline">Sleep</span>
+                </TabsTrigger>
+              </TabsList>
+            </div>
 
             {/* Exercises Tab */}
-            <TabsContent value="exercises" className="space-y-4">
+            <TabsContent value="exercises" className="space-y-6 animate-fade-in-up">
               <div className="flex items-center justify-between">
-                <h3 className="text-lg font-display font-semibold">Today's Workout</h3>
+                <h3 className="text-2xl font-display font-bold">Today's Workout</h3>
                 <button onClick={handleCompleteWorkout} disabled={completingWorkout}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gray-900 text-white text-xs font-medium hover:bg-gray-800 disabled:opacity-50">
-                  {completingWorkout ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Zap className="w-3.5 h-3.5" />}
+                  className="btn-vibrant py-2.5 px-6 text-sm">
+                  {completingWorkout ? <Loader2 className="w-4 h-4 animate-spin" /> : <Zap className="w-4 h-4" />}
                   Complete Workout
                 </button>
               </div>
               <div className="space-y-4">
 
 
-                <div className="grid gap-3 md:grid-cols-2">
+                <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {recommendations.exercises?.map((exercise, i) => (
-                    <div key={i} className="bg-white rounded-2xl border border-gray-100 overflow-hidden group hover:shadow-lg transition-all duration-300">
+                    <div key={i} className="glass-card hover-lift group flex flex-col border-white/60">
                       {(exercise as any).imageUrl && (
                         <div className="aspect-video bg-gray-100 overflow-hidden">
                           <img src={(exercise as any).imageUrl} alt={`${exercise.name} demonstration`}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                         </div>
                       )}
-                      <div className="p-4">
-                        <div className="flex items-start gap-3">
-                          <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center text-xl shrink-0">
+                      <div className="p-5 flex-1 flex flex-col">
+                        <div className="flex items-start gap-3 mb-3">
+                          <div className="w-12 h-12 rounded-[1rem] bg-indigo-50 flex items-center justify-center text-2xl shrink-0 group-hover:scale-110 transition-transform">
                             {exercise.icon || '🏋️'}
                           </div>
-                          <div className="flex-1 min-w-0">
-                            <h4 className="font-display font-semibold text-foreground">{exercise.name}</h4>
-                            <p className="text-xs text-muted-foreground mb-2">{exercise.description}</p>
-                            <div className="flex items-center gap-2 flex-wrap">
+                          <div className="flex-1 min-w-0 pt-1">
+                            <h4 className="font-display font-bold text-lg text-foreground leading-tight mb-1">{exercise.name}</h4>
+                            <p className="text-sm text-gray-500 font-medium line-clamp-2">{exercise.description}</p>
+                          </div>
+                        </div>
+                        <div className="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between">
                               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100 text-xs text-muted-foreground">
                                 <Clock className="w-3 h-3" /> {exercise.duration}
                               </span>
-                              <span className={`px-2 py-0.5 rounded-full text-xs font-medium ${exercise.intensity === 'low' ? 'bg-emerald-100 text-emerald-700' :
+                              <span className={`px-2.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase ${exercise.intensity === 'low' ? 'bg-emerald-100 text-emerald-700' :
                                 exercise.intensity === 'medium' ? 'bg-amber-100 text-amber-700' :
                                   'bg-red-100 text-red-700'
                                 }`}>{exercise.intensity}</span>
                             </div>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   ))}
@@ -267,28 +280,40 @@ export function DashboardNew({
             <TabsContent value="yoga" className="space-y-4">
               <h3 className="text-lg font-display font-semibold">Recommended Yoga</h3>
               <div className="space-y-4">
-                <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-2">
-                  <div className="bg-gray-900/5 p-4 rounded-2xl border border-gray-900/10">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Sparkles className="w-4 h-4 text-orange-500" />
-                      <h4 className="text-sm font-semibold text-gray-900">Today's Recommended Routines</h4>
+                <div className="bg-white rounded-3xl border border-gray-100 shadow-soft overflow-hidden animate-scale-in">
+                  <div className="gradient-hero p-6 text-white">
+                    <div className="flex items-center gap-3 mb-2">
+                      <Sparkles className="w-6 h-6" />
+                      <h3 className="text-xl font-display font-semibold text-white">Daily Practice Hub</h3>
                     </div>
-                    <div className="grid gap-2">
-                      {dailyVideos.exercise.map((id) => (
-                        <VideoPlayer key={id} videoId={id} title="Workout Session" />
-                      ))}
-                    </div>
+                    <p className="text-white/80 text-sm">Your curated routines for {new Date().toLocaleDateString('en-US', { weekday: 'long' })}</p>
                   </div>
 
-                  <div className="bg-rose-50/50 p-4 rounded-2xl border border-rose-100">
-                    <div className="flex items-center gap-2 mb-3">
-                      <Sparkles className="w-4 h-4 text-rose-500" />
-                      <h4 className="text-sm font-semibold text-gray-900">Today's Guided Yoga</h4>
+                  <div className="p-6 space-y-8">
+                    {/* Yoga Section */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-4">
+                        <div className="w-1 h-6 bg-rose-500 rounded-full" />
+                        <h4 className="font-semibold text-gray-900">Guided Yoga Practice</h4>
+                      </div>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        {dailyVideos.yoga.map((id) => (
+                          <VideoPlayer key={id} videoId={id} title="Yoga Practice" />
+                        ))}
+                      </div>
                     </div>
-                    <div className="grid gap-2">
-                      {dailyVideos.yoga.map((id) => (
-                        <VideoPlayer key={id} videoId={id} title="Yoga Practice" />
-                      ))}
+
+                    {/* Exercise Section */}
+                    <div>
+                      <div className="flex items-center gap-2 mb-4">
+                        <div className="w-1 h-6 bg-orange-500 rounded-full" />
+                        <h4 className="font-semibold text-gray-900">Essential Fitness Routines</h4>
+                      </div>
+                      <div className="grid gap-4 md:grid-cols-2">
+                        {dailyVideos.exercise.map((id) => (
+                          <VideoPlayer key={id} videoId={id} title="Workout Session" />
+                        ))}
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -434,12 +459,12 @@ export function DashboardNew({
         {/* Achievements */}
         <div className="mt-8">
           <h3 className="text-lg font-display font-semibold mb-4">Achievements</h3>
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {badgeDefinitions.map((badge) => {
               const isEarned = badges.some(b => b.badge_id === badge.id);
               const progress = Math.min((streak?.current_streak || 0) / badge.daysRequired * 100, 100);
               return (
-                <div key={badge.id} className={`${badge.cardBg} rounded-2xl border ${badge.border} p-3 text-center shadow-sm transition-all hover:scale-105 hover:shadow-md ${isEarned ? 'ring-2 ring-offset-2 ring-current' : ''}`}>
+                <div key={badge.id} className={`${badge.cardBg} rounded-2xl border ${badge.border} p-4 text-center shadow-sm transition-all hover-lift ${isEarned ? 'ring-2 ring-offset-2 ring-current' : ''}`}>
                   <div className={`w-12 h-12 mx-auto mb-2 rounded-xl ${badge.iconBg} ${badge.iconShadow} flex items-center justify-center ${isEarned ? 'animate-badge-bounce' : 'opacity-50 grayscale'}`}>
                     <span className={`text-2xl drop-shadow-md ${badge.id === 'bronze' ? 'drop-shadow-[0_0_6px_rgba(205,127,50,0.7)]' : badge.id === 'silver' ? 'drop-shadow-[0_0_6px_rgba(99,102,241,0.7)]' : 'drop-shadow-[0_0_6px_rgba(234,179,8,0.7)]'}`}>{badge.icon}</span>
                   </div>

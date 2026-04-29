@@ -11,7 +11,7 @@ interface DemoModalProps {
 }
 
 const demoSlides = [
-  { id: 1, title: "Welcome to FitCoach AI", subtitle: "Your Personal AI Fitness Journey", description: "Get ready to transform your health with personalized AI-powered recommendations.", icon: Sparkles, features: ["AI-powered personalization", "Adapts to your health profile", "Track progress & earn badges"], mockupType: "welcome" },
+  { id: 1, title: "Welcome to AI-Based GYM Trainer", subtitle: "Your Personal AI Fitness Journey", description: "Get ready to transform your health with personalized AI-powered recommendations.", icon: Sparkles, features: ["AI-powered personalization", "Adapts to your health profile", "Track progress & earn badges"], mockupType: "welcome" },
   { id: 2, title: "Step 1: Create Your Account", subtitle: "Quick & Easy Sign Up", description: "Start by creating your account with just your name, email, and password.", icon: UserPlus, features: ["Enter your name and email", "Create a secure password", "Select diet preference"], mockupType: "signup" },
   { id: 3, title: "Step 2: Enter Health Data", subtitle: "Personalization Begins", description: "Share your health information so our AI can create the perfect fitness plan.", icon: ClipboardList, features: ["Age, gender, height, and weight", "Any existing health conditions", "Disease stage information"], mockupType: "health" },
   { id: 4, title: "AI-Powered Workout Plans", subtitle: "Customized Exercise Routines", description: "Get exercise recommendations designed for your BMI, age, and health conditions.", icon: Dumbbell, features: ["Visual exercise demonstrations", "Safe modifications for conditions", "Progressive difficulty levels"], mockupType: "workout" },
@@ -28,7 +28,7 @@ const MockupDisplay = ({ type }: { type: string }) => {
         <div className="w-16 h-16 rounded-2xl bg-gray-900 mx-auto mb-4 flex items-center justify-center">
           <Sparkles className="w-8 h-8 text-white" />
         </div>
-        <p className="text-lg font-display font-bold mb-2">FitCoach AI</p>
+        <p className="text-lg font-display font-bold mb-2">AI-Based GYM Trainer</p>
         <p className="text-xs text-muted-foreground">Your Personalized Fitness Journey Awaits</p>
       </div>
     ),
@@ -111,7 +111,7 @@ export default function DemoModal({ open, onOpenChange }: DemoModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-3xl bg-white border-gray-200 p-0 overflow-hidden">
+      <DialogContent className="max-w-4xl glass-card p-0 overflow-hidden border-white/50 bg-white/90 backdrop-blur-2xl">
         <DialogTitle className="sr-only">App Demo</DialogTitle>
         <button onClick={() => onOpenChange(false)}
           className="absolute top-4 right-4 z-50 w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 flex items-center justify-center transition-colors">
@@ -121,8 +121,8 @@ export default function DemoModal({ open, onOpenChange }: DemoModalProps) {
           <div className="h-full bg-gray-900 transition-all duration-300" style={{ width: `${((currentSlide + 1) / demoSlides.length) * 100}%` }} />
         </div>
         <div className="grid md:grid-cols-2 min-h-[500px]">
-          <div className="p-8 flex flex-col justify-center">
-            <div className="w-14 h-14 rounded-2xl bg-gray-900 flex items-center justify-center mb-6">
+          <div key={`content-${currentSlide}`} className="p-8 flex flex-col justify-center animate-fade-in">
+            <div className="w-14 h-14 rounded-2xl bg-gray-900 flex items-center justify-center mb-6 shadow-lg hover:rotate-6 transition-transform">
               <Icon className="w-7 h-7 text-white" />
             </div>
             <p className="text-xs text-muted-foreground font-medium uppercase tracking-wider mb-2">{slide.subtitle}</p>
@@ -139,8 +139,8 @@ export default function DemoModal({ open, onOpenChange }: DemoModalProps) {
               ))}
             </ul>
           </div>
-          <div className="bg-gray-50 p-8 flex items-center justify-center border-l border-gray-100">
-            <div className="w-full max-w-xs"><MockupDisplay type={slide.mockupType} /></div>
+          <div key={`mockup-${currentSlide}`} className="bg-gray-50/50 p-8 flex items-center justify-center border-l border-gray-100/50 animate-scale-in">
+            <div className="w-full max-w-xs shadow-2xl rounded-2xl"><MockupDisplay type={slide.mockupType} /></div>
           </div>
         </div>
         <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-white to-transparent">
@@ -157,7 +157,7 @@ export default function DemoModal({ open, onOpenChange }: DemoModalProps) {
             </div>
             {currentSlide === demoSlides.length - 1 ? (
               <button onClick={() => onOpenChange(false)}
-                className="px-4 py-2 rounded-full bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors">
+                className="btn-vibrant py-2 px-6 text-sm">
                 Get Started
               </button>
             ) : (

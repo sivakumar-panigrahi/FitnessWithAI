@@ -76,7 +76,7 @@ export default function Auth() {
     if (error) {
       toast.error(error.message.includes('already registered') ? 'This email is already registered. Please log in instead.' : error.message);
     } else {
-      toast.success('Account created successfully! Welcome to FitCoach AI.');
+      toast.success('Account created successfully! Welcome to AI-Based GYM Trainer.');
     }
   };
 
@@ -148,20 +148,25 @@ export default function Auth() {
     }
   };
 
-  const inputClass = "h-12 bg-gray-50 border-gray-200 text-foreground placeholder:text-muted-foreground focus:border-gray-400 focus:ring-gray-400 rounded-xl";
+  const inputClass = "h-12 bg-white/80 border-gray-200 text-foreground placeholder:text-muted-foreground focus:border-primary focus:ring-primary/20 rounded-xl transition-all duration-300 hover:border-gray-300 hover:bg-white shadow-sm";
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#e8eaf6] via-[#f0f2ff] to-white flex items-center justify-center p-4">
-      <div className="w-full max-w-md">
-        <Link to="/landing" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-colors text-sm">
+    <div className="min-h-screen bg-pattern overflow-hidden relative flex items-center justify-center p-4">
+      {/* Animated Background Blobs */}
+      <div className="absolute top-1/4 -left-20 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob"></div>
+      <div className="absolute top-1/3 -right-20 w-96 h-96 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-2000"></div>
+      <div className="absolute -bottom-32 left-1/3 w-96 h-96 bg-pink-300 rounded-full mix-blend-multiply filter blur-3xl opacity-40 animate-blob animation-delay-4000"></div>
+
+      <div className="w-full max-w-md relative z-10 animate-fade-in-up">
+        <Link to="/landing" className="inline-flex items-center gap-2 text-muted-foreground hover:text-foreground mb-8 transition-all hover:-translate-x-1 text-sm font-medium">
           <ArrowLeft className="w-4 h-4" />
           Back to home
         </Link>
 
-        <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
+        <div className="glass-card p-8 md:p-10 border-white/60 shadow-[0_20px_40px_-15px_rgba(0,0,0,0.1)] bg-white/70">
           {/* Logo */}
           <div className="text-center mb-8">
-            <span className="font-display font-bold text-2xl text-foreground">FitCoach AI</span>
+            <span className="font-display font-bold text-2xl text-foreground">AI-Based GYM Trainer</span>
             <p className="text-sm text-muted-foreground mt-1">Your AI-powered fitness coach</p>
           </div>
 
@@ -195,7 +200,7 @@ export default function Auth() {
                 </button>
               </div>
               <button type="submit" disabled={loading}
-                className="w-full h-12 mt-2 rounded-full bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+                className="w-full btn-vibrant mt-4 justify-center">
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                 Update Password
               </button>
@@ -210,7 +215,7 @@ export default function Auth() {
                 onChange={(e) => setSignInForm({ ...signInForm, email: e.target.value })}
                 className={inputClass} required />
               <button type="submit" disabled={loading}
-                className="w-full h-12 mt-2 rounded-full bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+                className="w-full btn-vibrant mt-4 justify-center">
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                 Send Reset Link
               </button>
@@ -249,7 +254,7 @@ export default function Auth() {
                 </button>
               </div>
               <button type="submit" disabled={loading}
-                className="w-full h-12 mt-2 rounded-full bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+                className="w-full btn-vibrant mt-4 justify-center shadow-lg hover:shadow-xl group">
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                 Create Account
               </button>
@@ -277,7 +282,7 @@ export default function Auth() {
                 </div>
               </div>
               <button type="submit" disabled={loading}
-                className="w-full h-12 mt-2 rounded-full bg-gray-900 text-white font-semibold text-sm hover:bg-gray-800 transition-colors flex items-center justify-center gap-2 disabled:opacity-50">
+                className="w-full btn-vibrant mt-4 justify-center shadow-lg hover:shadow-xl group">
                 {loading && <Loader2 className="w-4 h-4 animate-spin" />}
                 Sign In
               </button>

@@ -52,12 +52,17 @@ export default function Landing() {
   const [showDemo, setShowDemo] = useState(false);
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-[#e8eaf6] via-[#f0f2ff] to-white overflow-hidden scroll-smooth">
+    <div className="min-h-screen bg-pattern overflow-hidden scroll-smooth relative">
+      {/* Animated Background Blobs */}
+      <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-blob"></div>
+      <div className="absolute top-0 -right-4 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-blob animation-delay-2000"></div>
+      <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-300 rounded-full mix-blend-multiply filter blur-2xl opacity-30 animate-blob animation-delay-4000"></div>
+
       {/* Navigation */}
-      <nav className="relative z-10">
+      <nav className="relative z-10 sticky top-0 backdrop-blur-md bg-white/40 border-b border-white/20 shadow-sm">
         <div className="max-w-7xl mx-auto px-6 py-5 flex items-center justify-between">
           {/* Logo */}
-          <span className="font-display font-bold text-xl text-gray-900 tracking-tight">FitCoach AI</span>
+          <span className="font-display font-bold text-xl text-gray-900 tracking-tight">AI-Based GYM Trainer</span>
 
           {/* Center nav */}
           <div className="hidden md:flex items-center gap-8">
@@ -71,30 +76,32 @@ export default function Landing() {
       </nav>
 
       {/* Hero Section */}
-      <header className="relative pt-16 pb-24 md:pt-20 md:pb-32">
-        <div className="max-w-4xl mx-auto px-6 text-center">
-          <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-display font-bold text-gray-900 leading-[1.05] tracking-tight mb-6">
+      <header className="relative pt-16 pb-24 md:pt-20 md:pb-32 animate-fade-in-up">
+        <div className="max-w-4xl mx-auto px-6 text-center relative z-20">
+          <Badge className="mb-6 bg-white/50 backdrop-blur border border-white/40 text-primary px-4 py-1.5 rounded-full shadow-sm hover-lift cursor-default">
+            ✨ Next Generation AI Fitness
+          </Badge>
+          <h1 className="text-5xl md:text-7xl lg:text-[5.5rem] font-display font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 leading-[1.05] tracking-tight mb-6 drop-shadow-sm">
             Train smarter.
             <br />
-            Anywhere. Anytime.
+            <span className="text-gradient">Anywhere. Anytime.</span>
           </h1>
 
-          <p className="text-base md:text-lg text-gray-500 max-w-xl mx-auto leading-relaxed mb-10">
+          <p className="text-base md:text-xl text-gray-600 font-medium max-w-2xl mx-auto leading-relaxed mb-10">
             Guided fitness sessions tailored to your goals — whether it's strength, 
             endurance, or flexibility. Streamlined, motivating, and accessible 24/7.
           </p>
 
-          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-5">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center mb-10">
             <Link to="/auth">
-              <button className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gray-900 text-white text-sm font-medium hover:bg-gray-800 transition-colors shadow-lg shadow-gray-900/20">
+              <button className="btn-vibrant">
                 Start training
-                <ArrowRight className="w-4 h-4" />
+                <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </button>
             </Link>
             <button
               onClick={() => setShowDemo(true)}
-              className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full border border-gray-300 text-sm font-medium text-gray-700 hover:bg-white/60 transition-colors">
-
+              className="inline-flex items-center justify-center gap-2 px-8 py-3.5 rounded-full border-2 border-gray-200 text-sm font-semibold text-gray-800 hover:bg-white/60 hover:border-gray-300 transition-all shadow-sm hover-lift">
               Browse programs
             </button>
           </div>
@@ -109,7 +116,7 @@ export default function Landing() {
                 key={i}
                 src={src}
                 alt={`User ${i + 1}`}
-                className="w-10 h-10 rounded-full border-2 border-white object-cover" />
+                className="w-10 h-10 rounded-full border-2 border-white object-cover hover:z-10 hover:scale-110 transition-transform cursor-pointer" />
 
               )}
             </div>
@@ -121,18 +128,18 @@ export default function Landing() {
       </header>
 
       {/* Programs Carousel — auto-scrolling infinite strip */}
-      <section id="programs" className="relative pb-20 overflow-hidden">
+      <section id="programs" className="relative pb-20 overflow-hidden animate-fade-in-up" style={{ animationDelay: '150ms', animationFillMode: 'both' }}>
         <div className="flex gap-6 animate-scroll-left">
           {/* Double the items for seamless infinite scroll */}
           {[...programs, ...programs].map((program, i) =>
           <div
             key={i}
-            className="relative flex-shrink-0 w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer">
+            className="relative flex-shrink-0 w-[280px] h-[380px] rounded-2xl overflow-hidden group cursor-pointer shadow-soft hover:shadow-medium transition-shadow">
 
               <img
               src={program.image}
               alt={program.title}
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+              className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
 
               {/* Gradient overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -154,13 +161,13 @@ export default function Landing() {
       </section>
 
       {/* Features Section */}
-      <section id="features" className="py-24 bg-white">
+      <section id="features" className="py-24 bg-white/50 animate-fade-in-up" style={{ animationDelay: '300ms', animationFillMode: 'both' }}>
         <div className="max-w-6xl mx-auto px-6">
           <div className="text-center mb-16">
-            <h2 className="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-4">
+            <h2 className="text-3xl md:text-5xl font-display font-extrabold text-gray-900 mb-4 tracking-tight">
               Everything You Need to Succeed
             </h2>
-            <p className="text-gray-500 max-w-xl mx-auto text-lg">
+            <p className="text-gray-500 max-w-xl mx-auto text-lg font-medium">
               A complete fitness ecosystem that adapts to your unique health profile
             </p>
           </div>
@@ -175,11 +182,13 @@ export default function Landing() {
             map((feature, i) =>
             <div
               key={i}
-              className="p-6 rounded-2xl bg-gray-50 border border-gray-100 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+              className="glass-card hover-lift p-8 group">
 
-                <div className="text-3xl mb-4">{feature.emoji}</div>
-                <h3 className="font-display font-semibold text-lg text-gray-900 mb-2">{feature.title}</h3>
-                <p className="text-sm text-gray-500 leading-relaxed">{feature.description}</p>
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-50 to-white/20 flex items-center justify-center text-3xl mb-6 shadow-sm border border-white/50 group-hover:scale-110 transition-transform duration-300">
+                  {feature.emoji}
+                </div>
+                <h3 className="font-display font-bold text-xl text-gray-900 mb-3">{feature.title}</h3>
+                <p className="text-sm text-gray-600 font-medium leading-relaxed">{feature.description}</p>
               </div>
             )}
           </div>
@@ -187,7 +196,7 @@ export default function Landing() {
       </section>
 
       {/* How It Works */}
-      <section id="how-it-works" className="py-24 bg-gradient-to-br from-indigo-50 via-blue-50 to-violet-50">
+      <section id="how-it-works" className="py-24 bg-gradient-to-br from-indigo-50/50 via-blue-50/50 to-violet-50/50 animate-fade-in-up" style={{ animationDelay: '450ms', animationFillMode: 'both' }}>
         <div className="max-w-5xl mx-auto px-6">
           <div className="text-center mb-16">
             <h2 className="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-4">
@@ -202,13 +211,13 @@ export default function Landing() {
             { step: '02', title: 'Enter Health Data', description: 'Share age, weight, height, and any health conditions.', numColor: 'text-indigo-300' },
             { step: '03', title: 'Get AI Plan', description: 'Receive unique fitness plans that evolve with your progress.', numColor: 'text-emerald-300' }].
             map((item, i) =>
-            <div key={i} className="relative text-center">
-                <div className="p-8 rounded-2xl bg-white/80 backdrop-blur-sm border border-white/60 hover:shadow-lg hover:shadow-indigo-100/50 transition-all duration-300">
-                  <div className={`text-7xl font-display font-bold ${item.numColor} mb-4`}>{item.step}</div>
-                  <h3 className="font-display font-semibold text-xl text-gray-900 mb-2">{item.title}</h3>
-                  <p className="text-sm text-gray-500">{item.description}</p>
+            <div key={i} className={`relative text-center ${i % 2 === 0 ? 'animate-float' : 'animate-float-delayed'}`}>
+                <div className="p-8 glass-card border-none bg-white/80">
+                  <div className={`text-6xl font-display font-extrabold ${item.numColor} mb-6 tracking-tighter drop-shadow-sm`}>{item.step}</div>
+                  <h3 className="font-display font-bold text-xl text-gray-900 mb-3">{item.title}</h3>
+                  <p className="text-sm text-gray-600 font-medium">{item.description}</p>
                 </div>
-                {i < 2 && <div className="hidden md:block absolute top-1/2 -right-4 w-8 h-px bg-indigo-200" />}
+                {i < 2 && <div className="hidden md:block absolute top-1/2 -right-4 w-8 h-px bg-gradient-to-r from-indigo-200 to-transparent" />}
               </div>
             )}
           </div>
@@ -216,10 +225,10 @@ export default function Landing() {
       </section>
 
       {/* Benefits */}
-      <section id="benefits" className="py-24 bg-white">
+      <section id="benefits" className="py-24 bg-white/50 animate-fade-in-up" style={{ animationDelay: '600ms', animationFillMode: 'both' }}>
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-gray-900 mb-12">
-            Why Choose FitCoach AI?
+          <h2 className="text-3xl md:text-5xl font-display font-extrabold text-gray-900 mb-12 tracking-tight">
+            Why Choose AI-Based GYM Trainer?
           </h2>
 
           <div className="grid sm:grid-cols-2 gap-4 max-w-2xl mx-auto mb-12">
@@ -243,22 +252,22 @@ export default function Landing() {
       </section>
 
       {/* CTA Section */}
-      <section className="py-24 bg-gray-50">
+      <section className="py-24 bg-gray-50/50 animate-fade-in-up" style={{ animationDelay: '750ms', animationFillMode: 'both' }}>
         <div className="max-w-3xl mx-auto px-6 text-center">
-          <div className="bg-gray-900 rounded-3xl p-12 md:p-20 relative overflow-hidden">
-            <div className="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl" />
-            <div className="absolute bottom-0 left-0 w-48 h-48 bg-white/5 rounded-full blur-3xl" />
-            <div className="relative">
-              <h2 className="text-3xl md:text-5xl font-display font-bold mb-6 text-white">
+          <div className="gradient-hero rounded-[2.5rem] p-12 md:p-20 relative overflow-hidden shadow-[0_20px_40px_-15px_rgba(99,102,241,0.5)] hover:shadow-[0_25px_50px_-15px_rgba(99,102,241,0.6)] transition-shadow duration-500 hover:-translate-y-2 transform">
+            <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 rounded-full blur-[80px] -translate-y-1/2 translate-x-1/2" />
+            <div className="absolute bottom-0 left-0 w-[400px] h-[400px] bg-secondary/20 rounded-full blur-[60px] translate-y-1/2 -translate-x-1/4" />
+            <div className="relative z-10">
+              <h2 className="text-4xl md:text-6xl font-display font-extrabold mb-6 text-white tracking-tight drop-shadow-md">
                 Ready to Transform?
               </h2>
-              <p className="text-gray-400 mb-10 max-w-md mx-auto text-lg">
-                Start your personalized fitness journey with AI-powered coaching
+              <p className="text-white/90 mb-10 max-w-lg mx-auto text-lg md:text-xl font-medium drop-shadow-sm">
+                Start your personalized fitness journey today with our AI-powered coaching engine.
               </p>
               <Link to="/auth">
-                <button className="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-white text-gray-900 text-sm font-semibold hover:bg-gray-100 transition-colors shadow-lg">
+                <button className="btn-warm group">
                   Start Free Today
-                  <ArrowRight className="w-4 h-4" />
+                  <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                 </button>
               </Link>
             </div>
@@ -269,7 +278,7 @@ export default function Landing() {
       {/* Footer / Contact */}
       <footer id="contact" className="py-12 border-t border-gray-100 bg-white">
         <div className="max-w-6xl mx-auto px-6 flex flex-col items-center gap-6">
-          <p className="text-sm text-gray-600 font-medium">© FitCoach AI. B.Tech Final Year Project.</p>
+          <p className="text-sm text-gray-600 font-medium">© AI-Based GYM Trainer. B.Tech Final Year Project.</p>
 
           <div className="flex items-center gap-2 text-gray-700">
             <Phone className="w-4 h-4 text-emerald-600" />
