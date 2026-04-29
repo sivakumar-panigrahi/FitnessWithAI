@@ -110,9 +110,8 @@ export function HealthDataForm({ existingData, isUpdate, onSubmit }: HealthDataF
               <Label>Health Conditions (update if changed)</Label>
               {healthConditionOptions.map((condition) => (
                 <div key={condition.value} className="space-y-2">
-                  <div className={`flex items-center space-x-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${
-                    selectedConditions.has(condition.value) ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-400'
-                  }`} onClick={() => handleConditionToggle(condition.value)}>
+                  <div className={`flex items-center space-x-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${selectedConditions.has(condition.value) ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-400'
+                    }`} onClick={() => handleConditionToggle(condition.value)}>
                     <Checkbox checked={selectedConditions.has(condition.value)}
                       onCheckedChange={() => handleConditionToggle(condition.value)} />
                     <Label className="flex-1 cursor-pointer flex items-center gap-2">
@@ -156,9 +155,8 @@ export function HealthDataForm({ existingData, isUpdate, onSubmit }: HealthDataF
         <div className="flex items-center justify-center gap-2 mb-8">
           {[1, 2, 3].map((s) => (
             <div key={s} className="flex items-center">
-              <div className={`w-12 h-12 rounded-full flex items-center justify-center font-display font-semibold transition-all duration-300 ${
-                s === step ? 'bg-gray-900 text-white scale-110' : s < step ? 'bg-gray-900 text-white' : 'bg-gray-200 text-muted-foreground'
-              }`}>{s}</div>
+              <div className={`w-12 h-12 rounded-full flex items-center justify-center font-display font-semibold transition-all duration-300 ${s === step ? 'bg-gray-900 text-white scale-110' : s < step ? 'bg-gray-900 text-white' : 'bg-gray-200 text-muted-foreground'
+                }`}>{s}</div>
               {s < 3 && <div className={`w-16 h-1 mx-2 rounded ${s < step ? 'bg-gray-900' : 'bg-gray-200'}`} />}
             </div>
           ))}
@@ -236,14 +234,12 @@ export function HealthDataForm({ existingData, isUpdate, onSubmit }: HealthDataF
                   <div className="grid gap-2">
                     {dietPreferenceOptions.map((option) => (
                       <div key={option.value}
-                        className={`flex items-center space-x-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${
-                          formData.diet_preference === option.value ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-400'
-                        }`}
+                        className={`flex items-center space-x-3 p-4 rounded-xl border-2 cursor-pointer transition-all ${formData.diet_preference === option.value ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-400'
+                          }`}
                         onClick={() => setFormData({ ...formData, diet_preference: option.value as any })}>
                         <div className="text-2xl">{option.icon}</div>
-                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${
-                          formData.diet_preference === option.value ? 'border-gray-900' : 'border-gray-300'
-                        }`}>
+                        <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center ${formData.diet_preference === option.value ? 'border-gray-900' : 'border-gray-300'
+                          }`}>
                           {formData.diet_preference === option.value && <div className="w-2.5 h-2.5 rounded-full bg-gray-900" />}
                         </div>
                         <div className="flex-1">
@@ -259,9 +255,8 @@ export function HealthDataForm({ existingData, isUpdate, onSubmit }: HealthDataF
                   <p className="text-sm text-muted-foreground mb-2">Select any health conditions to personalize your plan</p>
                   {healthConditionOptions.map((condition) => (
                     <div key={condition.value} className="space-y-2">
-                      <div className={`flex items-center space-x-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${
-                        selectedConditions.has(condition.value) ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-400'
-                      }`} onClick={() => handleConditionToggle(condition.value)}>
+                      <div className={`flex items-center space-x-3 p-3 rounded-xl border-2 cursor-pointer transition-all ${selectedConditions.has(condition.value) ? 'border-gray-900 bg-gray-50' : 'border-gray-200 hover:border-gray-400'
+                        }`} onClick={() => handleConditionToggle(condition.value)}>
                         <Checkbox checked={selectedConditions.has(condition.value)} onCheckedChange={() => handleConditionToggle(condition.value)} />
                         <Label className="flex-1 cursor-pointer flex items-center gap-2"><Heart className="w-4 h-4" />{condition.label}</Label>
                       </div>

@@ -14,12 +14,11 @@ import {
 import { UserStreak, UserBadge, HealthData, Profile, ProgressRecord } from '@/hooks/useUserData';
 import { ExerciseTracker } from './ExerciseTracker';
 import { getAgeGroupLabel, getDailyVideos } from '@/lib/fitnessEngine';
-import { VideoPlayer } from './VideoPlayer';
 
 interface DashboardNewProps {
   profile: Profile;
   healthData: HealthData;
-  recommendations: FitnessRecommendation;
+  recommendations: FitnessRecommendation | null;
   streak: UserStreak | null;
   badges: UserBadge[];
   progressHistory: ProgressRecord[];
@@ -69,10 +68,11 @@ export function DashboardNew({
     localStorage.setItem('fitcoach-active-tab', value);
   };
 
-  const bmi = healthData.weight / (healthData.height * healthData.height);
+  const bmi = healthData?.height && healthData?.weight
+    ? healthData.weight / (healthData.height * healthData.height) : 0;
   const bmiCategory = bmi < 18.5 ? 'underweight' : bmi < 25 ? 'normal' : bmi < 30 ? 'overweight' : 'obese';
-  const ageGroupLabel = getAgeGroupLabel(healthData.age);
-  const dailyVideos = getDailyVideos(healthData.age);
+  const ageGroupLabel = getAgeGroupLabel(healthData?.age || 25);
+  const dailyVideos = getDailyVideos(healthData?.age || 25);
   const greeting = getGreeting();
   const GreetingIcon = greeting.icon;
 
@@ -86,15 +86,27 @@ export function DashboardNew({
     ? progressHistory[0].weight - progressHistory[progressHistory.length - 1].weight
     : 0;
 
+  // --- BULLETPROOF AI ARRAY CHECKS ---
+  const aiWarnings = Array.isArray(recommendations?.warnings) ? recommendations.warnings : [];
+  const aiExercises = Array.isArray(recommendations?.exercises) ? recommendations.exercises : [];
+  const aiYogaVideos = Array.isArray(recommendations?.yogaVideos) ? recommendations.yogaVideos : [];
+  const aiMeals = Array.isArray(recommendations?.dietPlan?.meals) ? recommendations.dietPlan.meals : [];
+  const aiGuidelines = Array.isArray(recommendations?.dietPlan?.guidelines) ? recommendations.dietPlan.guidelines : [];
+  const aiRestrictions = Array.isArray(recommendations?.dietPlan?.restrictions) ? recommendations.dietPlan.restrictions : [];
+  const aiSleepTips = Array.isArray(recommendations?.sleepRecommendation?.tips) ? recommendations.sleepRecommendation.tips : [];
+
+  const safeDailyYogaIds = Array.isArray(dailyVideos?.yoga) ? dailyVideos.yoga : [];
+  const safeDailyExerciseIds = Array.isArray(dailyVideos?.exercise) ? dailyVideos.exercise : [];
+
   return (
     <div className="min-h-screen bg-pattern pb-8">
-      {/* Header */}
-      <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm">
-        <div className="container max-w-6xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between mb-5">
+      {/* Header - SLIM AND STICKY */}
+      <header className="sticky top-0 z-50 bg-white/80 backdrop-blur-xl border-b border-white/40 shadow-sm">
+        <div className="container max-w-6xl mx-auto px-4 py-3">
+          <div className="flex items-center justify-between">
             <span className="font-display font-bold text-xl text-foreground">AI-Based GYM Trainer</span>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={onUpdateData} className="text-xs rounded-full">
+              <Button variant="outline" size="sm" onClick={onUpdateData} className="text-xs rounded-full bg-white/50 hover:bg-white/80">
                 <RefreshCw className="w-3.5 h-3.5 mr-1.5" /> Update
               </Button>
               <Button variant="ghost" size="sm" onClick={onLogout} className="text-muted-foreground hover:text-foreground text-xs">
@@ -102,25 +114,28 @@ export function DashboardNew({
               </Button>
             </div>
           </div>
+        </div>
+      </header>
 
-          {/* Greeting */}
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6 rounded-[2rem] glass-card border-white/60 animate-fade-in-up shadow-md">
-            <div className="flex items-center gap-4">
-              <div className="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-orange-400 to-amber-400 flex items-center justify-center text-3xl shadow-glow-warm animate-float-delayed">
-                {healthData.gender === 'male' ? '👨' : healthData.gender === 'female' ? '👩' : '🧑'}
+      {/* Greeting - SCROLLS NORMALLY */}
+      <div className="container max-w-6xl mx-auto px-4 pt-6">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 p-6 rounded-[2rem] glass-card border-white/60 animate-fade-in-up shadow-md">
+          <div className="flex items-center gap-4">
+            <div className="w-16 h-16 rounded-[1.25rem] bg-gradient-to-br from-orange-400 to-amber-400 flex items-center justify-center text-3xl shadow-glow-warm animate-float-delayed shrink-0">
+              {healthData?.gender === 'male' ? '👨' : healthData?.gender === 'female' ? '👩' : '🧑'}
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1">
+                <GreetingIcon className="w-5 h-5 text-orange-500 animate-pulse-slow shrink-0" />
+                <h2 className="text-xl md:text-2xl font-display font-bold text-foreground truncate">
+                  {greeting.text}, {profile?.name || 'User'}!
+                </h2>
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="flex items-center gap-2 mb-1">
-                  <GreetingIcon className="w-5 h-5 text-orange-500 animate-pulse-slow" />
-                  <h2 className="text-xl md:text-2xl font-display font-bold text-foreground truncate">
-                    {greeting.text}, {profile.name}!
-                  </h2>
-                </div>
-                <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 flex-wrap">
+              <p className="text-sm font-medium text-muted-foreground flex items-center gap-2 flex-wrap">
                 {ageGroupLabel} • BMI: <span className={
                   bmiCategory === 'normal' ? 'text-emerald-600' :
                     bmiCategory === 'underweight' ? 'text-amber-600' : 'text-red-500'
-                }>{bmi.toFixed(1)}</span> ({bmiCategory})
+                }>{bmi > 0 ? bmi.toFixed(1) : '--'}</span> ({bmiCategory})
                 {weightChange !== 0 && (
                   <span className={weightChange < 0 ? 'text-emerald-600' : 'text-amber-600'}>
                     {' '}• {weightChange > 0 ? '+' : ''}{weightChange.toFixed(1)} kg
@@ -129,16 +144,15 @@ export function DashboardNew({
               </p>
             </div>
           </div>
-          </div>
-          <p className="text-xs text-muted-foreground italic mt-3 px-1">"{getDailyQuote()}"</p>
         </div>
-      </header>
+        <p className="text-xs text-muted-foreground italic mt-3 px-1">"{getDailyQuote()}"</p>
+      </div>
 
       {/* Warnings */}
-      {recommendations.warnings && recommendations.warnings.length > 0 && (
+      {aiWarnings.length > 0 && (
         <div className="container max-w-6xl mx-auto px-4 pt-5">
           <div className="p-3 rounded-xl bg-amber-50 border border-amber-200">
-            {recommendations.warnings.map((warning, i) => (
+            {aiWarnings.map((warning, i) => (
               <div key={i} className="flex items-start gap-2 text-sm">
                 <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
                 <p className="text-foreground">{warning}</p>
@@ -149,7 +163,7 @@ export function DashboardNew({
       )}
 
       {/* Personalized Message */}
-      {(recommendations as any).personalizedMessage && (
+      {recommendations && (recommendations as any).personalizedMessage && (
         <div className="container max-w-6xl mx-auto px-4 pt-4">
           <div className="p-3 rounded-xl bg-blue-50 border border-blue-200 flex items-start gap-2">
             <Sparkles className="w-4 h-4 text-blue-500 shrink-0 mt-0.5" />
@@ -163,7 +177,7 @@ export function DashboardNew({
         <div className="grid grid-cols-4 gap-4 p-5 rounded-[2.5rem] gradient-glass border border-white/60 shadow-lg backdrop-blur-2xl relative overflow-hidden">
           <div className="absolute -top-24 -right-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl animate-blob" />
           <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-secondary/10 rounded-full blur-3xl animate-blob animation-delay-4000" />
-          
+
           <div className="col-span-2 md:col-span-1 glass-card hover-lift p-6 z-10 flex flex-col justify-center border-white/50">
             <div className="flex items-center gap-3">
               <div className="w-11 h-11 rounded-xl bg-gray-900 flex items-center justify-center">
@@ -178,7 +192,7 @@ export function DashboardNew({
           {[
             { label: 'Workouts', value: streak?.total_workouts || 0 },
             { label: 'Best Streak', value: streak?.best_streak || 0 },
-            { label: 'Badges', value: badges.length },
+            { label: 'Badges', value: badges?.length || 0 },
           ].map((stat, i) => (
             <div key={i} className="glass-card hover-lift p-6 text-center flex flex-col justify-center items-center z-10 border-white/50">
               <p className="text-4xl font-display font-extrabold text-foreground mb-1 drop-shadow-sm">{stat.value}</p>
@@ -204,7 +218,9 @@ export function DashboardNew({
           </div>
         ) : (
           <Tabs value={activeTab} onValueChange={handleTabChange} className="space-y-6">
-            <div className="sticky top-24 z-40 px-1 py-1 glass-card max-w-fit mx-auto rounded-full mt-4 mb-8">
+
+            {/* TABS NAVIGATION - STICKY POSITIONING REMOVED */}
+            <div className="z-40 px-1 py-1 glass-card max-w-fit mx-auto rounded-full mt-4 mb-8 shadow-sm relative">
               <TabsList className="grid grid-cols-5 h-12 bg-transparent gap-1">
                 <TabsTrigger value="exercises" className="rounded-full text-sm font-semibold data-[state=active]:bg-white data-[state=active]:text-primary data-[state=active]:shadow-sm transition-all px-4">
                   <Dumbbell className="w-4 h-4 sm:mr-2 text-orange-500" /><span className="hidden sm:inline">Exercise</span>
@@ -235,14 +251,12 @@ export function DashboardNew({
                 </button>
               </div>
               <div className="space-y-4">
-
-
                 <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-                  {recommendations.exercises?.map((exercise, i) => (
+                  {aiExercises.map((exercise: any, i: number) => (
                     <div key={i} className="glass-card hover-lift group flex flex-col border-white/60">
-                      {(exercise as any).imageUrl && (
+                      {exercise.imageUrl && (
                         <div className="aspect-video bg-gray-100 overflow-hidden">
-                          <img src={(exercise as any).imageUrl} alt={`${exercise.name} demonstration`}
+                          <img src={exercise.imageUrl} alt={`${exercise.name} demonstration`}
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                         </div>
                       )}
@@ -257,14 +271,14 @@ export function DashboardNew({
                           </div>
                         </div>
                         <div className="mt-auto pt-4 border-t border-gray-100 flex items-center justify-between">
-                              <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100 text-xs text-muted-foreground">
-                                <Clock className="w-3 h-3" /> {exercise.duration}
-                              </span>
-                              <span className={`px-2.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase ${exercise.intensity === 'low' ? 'bg-emerald-100 text-emerald-700' :
-                                exercise.intensity === 'medium' ? 'bg-amber-100 text-amber-700' :
-                                  'bg-red-100 text-red-700'
-                                }`}>{exercise.intensity}</span>
-                            </div>
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100 text-xs text-muted-foreground">
+                            <Clock className="w-3 h-3" /> {exercise.duration}
+                          </span>
+                          <span className={`px-2.5 py-1 rounded-full text-xs font-bold tracking-wide uppercase ${exercise.intensity === 'low' ? 'bg-emerald-100 text-emerald-700' :
+                            exercise.intensity === 'medium' ? 'bg-amber-100 text-amber-700' :
+                              'bg-red-100 text-red-700'
+                            }`}>{exercise.intensity}</span>
+                        </div>
                       </div>
                     </div>
                   ))}
@@ -290,39 +304,77 @@ export function DashboardNew({
                   </div>
 
                   <div className="p-6 space-y-8">
-                    {/* Yoga Section */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-4">
-                        <div className="w-1 h-6 bg-rose-500 rounded-full" />
-                        <h4 className="font-semibold text-gray-900">Guided Yoga Practice</h4>
+                    {/* Fast-Loading Yoga Section */}
+                    {safeDailyYogaIds.length > 0 && (
+                      <div>
+                        <div className="flex items-center gap-2 mb-4">
+                          <div className="w-1 h-6 bg-rose-500 rounded-full" />
+                          <h4 className="font-semibold text-gray-900">Guided Yoga Practice</h4>
+                        </div>
+                        <div className="grid gap-4 md:grid-cols-2">
+                          {safeDailyYogaIds.map((id: string) => (
+                            <div key={id} className="bg-white rounded-xl border border-gray-100 overflow-hidden group hover:shadow-lg transition-all duration-300">
+                              <div className="relative aspect-video bg-gray-100 overflow-hidden">
+                                <img src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`}
+                                  alt="Yoga Practice" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                                <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer"
+                                    className="w-14 h-14 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                    <Play className="w-6 h-6 text-rose-500 fill-rose-500 ml-1" />
+                                  </a>
+                                </div>
+                              </div>
+                              <div className="p-3 bg-white">
+                                <h4 className="font-display font-semibold text-sm mb-1">Daily Yoga Routine</h4>
+                                <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline flex items-center gap-1">
+                                  Watch on YouTube <ExternalLink className="w-3 h-3" />
+                                </a>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                      <div className="grid gap-4 md:grid-cols-2">
-                        {dailyVideos.yoga.map((id) => (
-                          <VideoPlayer key={id} videoId={id} title="Yoga Practice" />
-                        ))}
-                      </div>
-                    </div>
+                    )}
 
-                    {/* Exercise Section */}
-                    <div>
-                      <div className="flex items-center gap-2 mb-4">
-                        <div className="w-1 h-6 bg-orange-500 rounded-full" />
-                        <h4 className="font-semibold text-gray-900">Essential Fitness Routines</h4>
+                    {/* Fast-Loading Exercise Section */}
+                    {safeDailyExerciseIds.length > 0 && (
+                      <div>
+                        <div className="flex items-center gap-2 mb-4">
+                          <div className="w-1 h-6 bg-orange-500 rounded-full" />
+                          <h4 className="font-semibold text-gray-900">Essential Fitness Routines</h4>
+                        </div>
+                        <div className="grid gap-4 md:grid-cols-2">
+                          {safeDailyExerciseIds.map((id: string) => (
+                            <div key={id} className="bg-white rounded-xl border border-gray-100 overflow-hidden group hover:shadow-lg transition-all duration-300">
+                              <div className="relative aspect-video bg-gray-100 overflow-hidden">
+                                <img src={`https://img.youtube.com/vi/${id}/hqdefault.jpg`}
+                                  alt="Workout Session" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
+                                <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                  <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer"
+                                    className="w-14 h-14 rounded-full bg-white flex items-center justify-center hover:scale-110 transition-transform shadow-lg">
+                                    <Play className="w-6 h-6 text-orange-500 fill-orange-500 ml-1" />
+                                  </a>
+                                </div>
+                              </div>
+                              <div className="p-3 bg-white">
+                                <h4 className="font-display font-semibold text-sm mb-1">Daily Fitness Routine</h4>
+                                <a href={`https://www.youtube.com/watch?v=${id}`} target="_blank" rel="noopener noreferrer" className="text-xs text-blue-600 hover:underline flex items-center gap-1">
+                                  Watch on YouTube <ExternalLink className="w-3 h-3" />
+                                </a>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                      <div className="grid gap-4 md:grid-cols-2">
-                        {dailyVideos.exercise.map((id) => (
-                          <VideoPlayer key={id} videoId={id} title="Workout Session" />
-                        ))}
-                      </div>
-                    </div>
+                    )}
                   </div>
                 </div>
 
                 <div className="grid gap-3 md:grid-cols-2">
-                  {recommendations.yogaVideos?.map((video, i) => (
+                  {aiYogaVideos.map((video: any, i: number) => (
                     <div key={i} className="bg-white rounded-2xl border border-gray-100 overflow-hidden group hover:shadow-lg transition-all duration-300">
                       <div className="relative aspect-video bg-gray-100 overflow-hidden">
-                        <img src={video.thumbnail || `https://img.youtube.com/vi/${video.url.split('v=')[1]?.split('&')[0]}/hqdefault.jpg`}
+                        <img src={video.thumbnail || (video.url ? `https://img.youtube.com/vi/${video.url.split('v=')[1]?.split('&')[0]}/hqdefault.jpg` : '')}
                           alt={video.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
                         <div className="absolute inset-0 bg-black/30 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
                           <a href={video.url} target="_blank" rel="noopener noreferrer"
@@ -352,7 +404,7 @@ export function DashboardNew({
             <TabsContent value="diet" className="space-y-5">
               <h3 className="text-lg font-display font-semibold">Your Diet Plan</h3>
               <div className="space-y-3">
-                {recommendations.dietPlan?.meals?.map((meal, i) => (
+                {aiMeals.map((meal: any, i: number) => (
                   <div key={i} className="bg-white rounded-2xl border border-gray-100 p-3 shadow-sm">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-xl bg-gray-100 flex items-center justify-center">
@@ -363,7 +415,7 @@ export function DashboardNew({
                           <h4 className="font-display font-semibold text-sm">{meal.name}</h4>
                           <span className="text-xs text-muted-foreground">{meal.time}</span>
                         </div>
-                        <p className="text-xs text-muted-foreground">{meal.items?.join(' • ')}</p>
+                        <p className="text-xs text-muted-foreground">{Array.isArray(meal.items) ? meal.items.join(' • ') : meal.items}</p>
                         <span className="inline-block mt-1.5 px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-medium">{meal.calories} kcal</span>
                       </div>
                     </div>
@@ -371,11 +423,11 @@ export function DashboardNew({
                 ))}
               </div>
               <div className="grid gap-3 md:grid-cols-2">
-                {recommendations.dietPlan?.guidelines && recommendations.dietPlan.guidelines.length > 0 && (
+                {aiGuidelines.length > 0 && (
                   <div className="bg-emerald-50 rounded-2xl border border-emerald-100 p-4">
                     <h4 className="text-sm font-semibold text-emerald-700 mb-2">✓ Guidelines</h4>
                     <ul className="space-y-1.5 text-xs">
-                      {recommendations.dietPlan.guidelines.map((g, i) => (
+                      {aiGuidelines.map((g: string, i: number) => (
                         <li key={i} className="flex items-start gap-2 text-foreground">
                           <span className="text-emerald-500">•</span>{g}
                         </li>
@@ -383,11 +435,11 @@ export function DashboardNew({
                     </ul>
                   </div>
                 )}
-                {recommendations.dietPlan?.restrictions && recommendations.dietPlan.restrictions.length > 0 && (
+                {aiRestrictions.length > 0 && (
                   <div className="bg-red-50 rounded-2xl border border-red-100 p-4">
                     <h4 className="text-sm font-semibold text-red-700 mb-2">✗ Avoid</h4>
                     <ul className="space-y-1.5 text-xs">
-                      {recommendations.dietPlan.restrictions.map((r, i) => (
+                      {aiRestrictions.map((r: string, i: number) => (
                         <li key={i} className="flex items-start gap-2 text-foreground">
                           <span className="text-red-500">•</span>{r}
                         </li>
@@ -405,12 +457,11 @@ export function DashboardNew({
                 <span className="px-2.5 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-medium">{ageGroupLabel}</span>
               </div>
               <div className="bg-white rounded-2xl border border-gray-100 p-5 shadow-sm">
-                {/* Sleep schedule bar */}
                 <div className="mb-6">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs text-muted-foreground">Recommended Schedule</span>
                     <span className="text-xs text-blue-600 font-medium">
-                      {recommendations.sleepRecommendation?.minHours || 7}-{recommendations.sleepRecommendation?.maxHours || 9}h
+                      {recommendations?.sleepRecommendation?.minHours || 7}-{recommendations?.sleepRecommendation?.maxHours || 9}h
                     </span>
                   </div>
                   <div className="relative h-10 rounded-xl bg-gray-100 overflow-hidden">
@@ -432,17 +483,17 @@ export function DashboardNew({
                   </div>
                   <div>
                     <p className="text-2xl font-display font-bold">
-                      {recommendations.sleepRecommendation?.minHours || 7} - {recommendations.sleepRecommendation?.maxHours || 9} hours
+                      {recommendations?.sleepRecommendation?.minHours || 7} - {recommendations?.sleepRecommendation?.maxHours || 9} hours
                     </p>
                     <p className="text-xs text-muted-foreground">Recommended for {ageGroupLabel.toLowerCase()}</p>
                   </div>
                 </div>
 
-                {recommendations.sleepRecommendation?.tips && recommendations.sleepRecommendation.tips.length > 0 && (
+                {aiSleepTips.length > 0 && (
                   <div className="space-y-2">
                     <h4 className="font-display font-semibold text-sm">Sleep Tips for Your Age</h4>
                     <ul className="space-y-2">
-                      {recommendations.sleepRecommendation.tips.map((tip, i) => (
+                      {aiSleepTips.map((tip: string, i: number) => (
                         <li key={i} className="flex items-start gap-2 p-2.5 rounded-xl bg-gray-50 border border-gray-100">
                           <span className="text-blue-500 mt-0.5 text-sm">💤</span>
                           <span className="text-xs text-foreground">{tip}</span>
@@ -461,7 +512,7 @@ export function DashboardNew({
           <h3 className="text-lg font-display font-semibold mb-4">Achievements</h3>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
             {badgeDefinitions.map((badge) => {
-              const isEarned = badges.some(b => b.badge_id === badge.id);
+              const isEarned = badges?.some(b => b.badge_id === badge.id);
               const progress = Math.min((streak?.current_streak || 0) / badge.daysRequired * 100, 100);
               return (
                 <div key={badge.id} className={`${badge.cardBg} rounded-2xl border ${badge.border} p-4 text-center shadow-sm transition-all hover-lift ${isEarned ? 'ring-2 ring-offset-2 ring-current' : ''}`}>

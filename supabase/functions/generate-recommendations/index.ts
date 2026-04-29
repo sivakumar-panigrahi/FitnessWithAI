@@ -74,10 +74,10 @@ function getExerciseImage(exerciseName: string): string {
 function getRelevantYogaVideos(conditions: string[], ageGroup: string): typeof verifiedYogaVideos {
   const relevantVideos: typeof verifiedYogaVideos = [];
   const addedIds = new Set<string>();
-  
+
   for (const condition of conditions) {
     for (const video of verifiedYogaVideos) {
-      if (!addedIds.has(video.id) && video.conditions.some(c => 
+      if (!addedIds.has(video.id) && video.conditions.some(c =>
         condition.toLowerCase().includes(c) || c.includes(condition.toLowerCase())
       )) {
         relevantVideos.push(video);
@@ -85,7 +85,7 @@ function getRelevantYogaVideos(conditions: string[], ageGroup: string): typeof v
       }
     }
   }
-  
+
   if (ageGroup === 'senior') {
     const seniorVideo = verifiedYogaVideos.find(v => v.conditions.includes('senior'));
     if (seniorVideo && !addedIds.has(seniorVideo.id)) {
@@ -93,7 +93,7 @@ function getRelevantYogaVideos(conditions: string[], ageGroup: string): typeof v
       addedIds.add(seniorVideo.id);
     }
   }
-  
+
   if (relevantVideos.length < 4) {
     for (const video of verifiedYogaVideos) {
       if (!addedIds.has(video.id) && video.conditions.includes('general')) {
@@ -103,7 +103,7 @@ function getRelevantYogaVideos(conditions: string[], ageGroup: string): typeof v
       }
     }
   }
-  
+
   return relevantVideos.slice(0, 4);
 }
 
@@ -152,7 +152,7 @@ serve(async (req) => {
 
     const { userData } = await req.json() as { userData: UserHealthData };
     const LOVABLE_API_KEY = Deno.env.get('LOVABLE_API_KEY');
-    
+
     if (!LOVABLE_API_KEY) {
       throw new Error('LOVABLE_API_KEY is not configured');
     }
@@ -230,9 +230,9 @@ The JSON structure must be:
 - Diet Preference: ${dietLabels[userData.dietPreference]}
 
 **Health Conditions:**
-${userData.healthConditions.length > 0 
-  ? userData.healthConditions.map(c => `- ${c}: Stage ${userData.diseaseStages[c] || 'normal'}`).join('\n')
-  : '- No specific health conditions'}
+${userData.healthConditions.length > 0
+        ? userData.healthConditions.map(c => `- ${c}: Stage ${userData.diseaseStages[c] || 'normal'}`).join('\n')
+        : '- No specific health conditions'}
 
 ${progressContext ? `**Progress History:**\n${progressContext}` : ''}
 
@@ -250,10 +250,10 @@ ${userData.dietPreference === 'non_vegetarian' ? '- Include lean meats, fish, eg
 
 Make the recommendations UNIQUE to this user - not generic advice. Include specific warnings if they have severe health conditions.`;
 
-    console.log('Generating recommendations for user:', userId, { 
-      age: userData.age, 
+    console.log('Generating recommendations for user:', userId, {
+      age: userData.age,
       dietPreference: userData.dietPreference,
-      conditions: userData.healthConditions 
+      conditions: userData.healthConditions
     });
 
     const response = await fetch('https://ai.gateway.lovable.dev/v1/chat/completions', {
@@ -292,14 +292,14 @@ Make the recommendations UNIQUE to this user - not generic advice. Include speci
 
     const data = await response.json();
     let content = data.choices?.[0]?.message?.content;
-    
+
     if (!content) {
       throw new Error('No content in AI response');
     }
 
     // Strip markdown fences and any surrounding text to extract pure JSON
     content = content.replace(/```json\s*/gi, '').replace(/```\s*/g, '').trim();
-    
+
     // If the model wrapped JSON in extra text, extract the first JSON object
     const jsonMatch = content.match(/\{[\s\S]*\}/);
     if (jsonMatch) {
